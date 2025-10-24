@@ -10,3 +10,16 @@ geopandas
 pytesseract 
 pdf2image
 fastapi[all]
+bcrypt==3.2.2
+scikit-learn
+python-jose 
+pydantic[email]
+gevent 
+earthengine-api 
+geojson
+numpy
+python-dotenv
+google-auth 
+requests
+shapely 
+pandas

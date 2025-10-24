@@ -42,3 +42,43 @@ import requests
 
 
 import geopandas as gpd
+import json
+import time
+import ee
+from google.oauth2 import service_account
+
+def get_land_indices(district_name: str, max_retries=3):
+    
+    # Authenticate and initialize Earth Engine
+    credentials = service_account.Credentials.from_service_account_file(
+        r"C:\Users\Mehaboob\OneDrive\Desktop\FRA_PROJECT\FRA\ee-sameernaseema175-de44c6cc4282.json",
+        scopes=["https://www.googleapis.com/auth/earthengine"]
+    )
+    
+    # Try to initialize with retries
+    for attempt in range(max_retries):
+        try:
+            ee.Initialize(credentials)
+            break
+        except Exception as e:
+            if attempt < max_retries - 1:
+                print(f"Connection attempt {attempt + 1} failed. Retrying in 5 seconds...")
+                time.sleep(5)
+            else:
+                raise ConnectionError(f"Failed to connect to Earth Engine after {max_retries} attempts") from e
+
+    # Load district polygon
+    gdf = gpd.read_file(r"C:\Users\Mehaboob\OneDrive\Desktop\FRA_PROJECT\testing\app\ODISHA_DISTRICTS.geojson")
+    district = gdf[gdf['dtname'].str.lower() == district_name.lower()]
+    if district.empty:
+        raise ValueError(f"District '{district_name}' not found in GeoJSON.")
+    
+    polygon_geojson = json.loads(district.to_json())['features'][0]['geometry']
+    polygon = ee.Geometry.Polygon(polygon_geojson['coordinates'])
+    polygon = ee.Geometry(polygon, None, False).simplify(500)
+    print(polygon_geojson)
+
+
+
+get_land_indices("Debagarh")
+get_land_indices("Nayagarh")

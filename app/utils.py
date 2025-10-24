@@ -33,7 +33,7 @@ def parse_text_to_records(text):
 
 
 def get_village_polygon(village_name, taluk_name, district_name, state_name):
-    villages_gdf = gpd.read_file("odisha.geojson")
+    villages_gdf = gpd.read_file("C:\\Users\\Mehaboob\\OneDrive\\Desktop\\FRA_PROJECT\\FRA\\app\\odisha.geojson")
     filtered = villages_gdf[
         (villages_gdf["NAME"].str.lower() == village_name.lower()) &
         (villages_gdf["SUB_DIST"].str.lower() == taluk_name.lower()) &
@@ -44,9 +44,13 @@ def get_village_polygon(village_name, taluk_name, district_name, state_name):
         return filtered.iloc[0]["geometry"]
     return None
 
-print(get_village_polygon("Dimiripatana", "Nayagarh", "Nayagarh", "Odisha"))
-
+# print(get_village_polygon("Dimiripatana", "Nayagarh", "Nayagarh", "Odisha"))
+# print(get_village_polygon("Similiguda","Koraput","Koraput","Odisha"))
+# {"SUB_DIST":"Balimi","DISTRICT":"Dhenkanal","STATE":"Odisha","NAME":"Nandapur",
+# print(get_village_polygon("Nandapur","Dhenkanal","Dhenkanal","Odisha"))
 # {"SUB_DIST":"Nayagarh","DISTRICT":"Nayagarh","STATE":"Odisha","NAME":"Dimiripatana"
+# "SUB_DIST":"Tirtol","DISTRICT":"Jagatsinghapur","STATE":"Odisha","NAME":"Jadatira"
+print(get_village_polygon("Jadatira","Tirtol","Jagatsinghapur","Odisha"))
 def subdivide_village_polygon(village_polygon: Polygon, beneficiaries: list):
     """
     Subdivide a village polygon into Voronoi-based subplots for each beneficiary.
